@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scholar CNKI Literature Review"
+  short_description: "检索 Google Scholar 与知网文献，筛选下载并生成中文结构化总结与 HTML 页面。"
+  default_prompt: "Use $scholar-cnki-literature-review 从 Google Scholar 和知网检索指定主题文献，筛选高质量论文，下载到项目目录并生成逐篇中文总结与 HTML 展示。"

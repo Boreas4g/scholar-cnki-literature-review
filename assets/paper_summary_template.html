@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{论文标题}}</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --panel: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5b6773;
+      --line: #d9d1c3;
+      --accent: #0f766e;
+      --accent-soft: #d7efe9;
+      --highlight: #a16207;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(15,118,110,0.12), transparent 25%),
+        linear-gradient(180deg, #f7f3eb 0%, #efe6d7 100%);
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero, .section {
+      background: rgba(255,253,248,0.92);
+      border: 1px solid rgba(217,209,195,0.9);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(64, 49, 28, 0.08);
+      backdrop-filter: blur(4px);
+    }
+    .hero {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.35;
+    }
+    h1 { font-size: 32px; }
+    h2 {
+      font-size: 22px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .meta-item {
+      padding: 14px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .value {
+      font-size: 15px;
+      word-break: break-word;
+    }
+    .section {
+      padding: 24px 28px;
+      margin-top: 18px;
+    }
+    .summary {
+      font-size: 15px;
+    }
+    .summary h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .summary ol {
+      margin: 0 0 12px 22px;
+      padding: 0;
+    }
+    .summary li {
+      margin: 8px 0;
+    }
+    .summary p {
+      margin: 10px 0;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+      margin: 18px 0;
+    }
+    .links a, a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .links a:hover, a:hover {
+      text-decoration: underline;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      margin-right: 8px;
+    }
+    .warn {
+      color: var(--highlight);
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .hero, .section { padding: 18px; border-radius: 16px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">序号 {{序号}}</span>
+        <span class="badge">{{相关度}}</span>
+        <span class="badge">{{文献类型}}</span>
+      </div>
+      <h1>{{论文标题}}</h1>
+      <p>{{题名}}</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="label">文献编号</span><div class="value">{{文献编号}}</div></div>
+        <div class="meta-item"><span class="label">作者</span><div class="value">{{作者}}</div></div>
+        <div class="meta-item"><span class="label">作者列表</span><div class="value">{{作者列表}}</div></div>
+        <div class="meta-item"><span class="label">年份</span><div class="value">{{发表年份}}</div></div>
+        <div class="meta-item"><span class="label">期刊/会议</span><div class="value">{{发表 venue}}</div></div>
+        <div class="meta-item"><span class="label">引用量</span><div class="value">{{引用量}}</div></div>
+        <div class="meta-item"><span class="label">DOI</span><div class="value">{{DOI}}</div></div>
+        <div class="meta-item"><span class="label">开放获取</span><div class="value">{{开放获取}}</div></div>
+        <div class="meta-item"><span class="label">下载状态</span><div class="value">{{下载状态}}</div></div>
+        <div class="meta-item"><span class="label">来源平台</span><div class="value">{{来源平台}}</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>筛选说明</h2>
+      <p><strong>筛选理由：</strong>{{筛选理由}}</p>
+      <p><strong>来源说明：</strong>{{来源说明}}</p>
+      <p><strong>摘要/备注：</strong>{{摘要/备注}}</p>
+    </section>
+
+    <section class="section links">
+      <h2>检索与文件</h2>
+      <p><strong>Google Scholar 检索链接：</strong><a href="{{Google Scholar 检索链接}}">{{Google Scholar 检索链接}}</a></p>
+      <p><strong>知网检索链接：</strong><a href="{{知网检索链接}}">{{知网检索链接}}</a></p>
+      <p><strong>DOI 链接：</strong><a href="{{DOI 链接}}">{{DOI 链接}}</a></p>
+      <p><strong>本地文件：</strong>{{本地文件}}</p>
+      <p><strong>PDF 本地路径：</strong><a href="{{PDF 本地路径}}">{{PDF 本地路径}}</a></p>
+    </section>
+
+    <section class="section">
+      <h2>文献总结</h2>
+      <div class="summary">{{文献总结}}</div>
+    </section>
+  </div>
+</body>
+</html>
